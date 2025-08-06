@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "goose-subagents": {
+      "type": "local",
+      "command": ["node", "C:\\Users\\adam0\\projects\\New folder\\src\\index.js"],
+      "enabled": true,
+      "environment": {
+        "ALPHA_FEATURES": "true"
+      }
+    }
+  }
+}

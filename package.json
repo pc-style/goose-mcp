@@ -1,0 +1,24 @@
+{
+  "name": "mcp-goose-subagents",
+  "version": "1.0.0",
+  "description": "MCP server for delegating tasks to Goose CLI subagents",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": ["mcp", "goose", "subagents", "ai", "autonomous"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "child_process": "^1.0.0",
+    "fs": "^0.0.1-security",
+    "path": "^0.12.7",
+    "uuid": "^10.0.0"
+  },
+  "bin": {
+    "mcp-goose-subagents": "./src/index.js"
+  }
+}

@@ -1,0 +1,19 @@
+id: simple-tester
+version: 1.0.0
+title: Test Engineer Recipe
+description: Specialized subagent for test_engineer
+instructions: You are a test engineer who writes simple tests
+activities:
+- Perform test_engineer tasks
+- Analyze and provide feedback
+- Generate deliverables
+extensions:
+- 
+    type: builtin
+    name: developer
+    display_name: Developer
+    timeout: 300
+    bundled: true
+
+parameters:
+prompt: You are a test engineer who writes simple tests

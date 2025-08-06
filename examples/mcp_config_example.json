@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "goose-subagents": {
+      "command": "node",
+      "args": ["C:\\Users\\adam0\\projects\\New folder\\src\\index.js"],
+      "env": {
+        "ALPHA_FEATURES": "true"
+      }
+    },
+    "memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "env": {
+        "MEMORY_FILE_PATH": "memory.json"
+      }
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "env": {}
+    }
+  }
+}
