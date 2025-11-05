@@ -2,6 +2,10 @@
 
 An MCP (Model Context Protocol) server that enables AI clients to delegate tasks to autonomous developer teams using Goose CLI subagents.
 
+<a href="https://glama.ai/mcp/servers/@pc-style/goose-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@pc-style/goose-mcp/badge" alt="Goose Subagents Server MCP server" />
+</a>
+
 ## Features
 
 - **Delegate to Subagents**: Create specialized AI agents for different development roles
