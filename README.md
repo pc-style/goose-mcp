@@ -63,7 +63,7 @@ Delegate development tasks to specialized Goose subagents.
 - `execution_mode` (string): "parallel" or "sequential"
 - `working_directory` (string, optional): Working directory for agents
 
-`working_directory` must already exist beneath `GOOSE_MCP_ROOT` (the server's startup directory by default). Absolute paths, `..` traversal, and symlinks that resolve outside that root are rejected.
+`working_directory` must already exist beneath `GOOSE_MCP_ROOT` (the server's startup directory by default). Relative or absolute paths that resolve inside the root are accepted; traversal and symlinks that resolve outside it are rejected.
 
 **Example:**
 ```json
