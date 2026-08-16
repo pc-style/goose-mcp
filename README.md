@@ -13,7 +13,7 @@ An MCP (Model Context Protocol) server that enables AI clients to delegate tasks
 ## Prerequisites
 
 1. **Goose CLI** installed and configured
-2. **Node.js** (v18 or higher)
+2. **Node.js** (v18 through v24; the tested package compatibility bound is `>=18 <25`)
 3. **Alpha features enabled** for Goose subagents
 
 ## Installation
@@ -62,6 +62,8 @@ Delegate development tasks to specialized Goose subagents.
   - `recipe` (string, optional): Recipe name to use
 - `execution_mode` (string): "parallel" or "sequential"
 - `working_directory` (string, optional): Working directory for agents
+
+`working_directory` must already exist beneath `GOOSE_MCP_ROOT` (the server's startup directory by default). Absolute paths, `..` traversal, and symlinks that resolve outside that root are rejected.
 
 **Example:**
 ```json
@@ -176,6 +178,14 @@ Retrieve results from completed subagent sessions.
 
 - `ALPHA_FEATURES=true` - Required for Goose subagents
 - `GOOSE_RECIPE_PATH` - Path to custom recipe directory
+- `GOOSE_MCP_ROOT` - Trusted workspace root. Defaults to the server startup directory.
+- `GOOSE_MCP_TIMEOUT_MS` - Goose process timeout in milliseconds (default 15 minutes, capped at 1 hour).
+
+## Security boundary
+
+Tool arguments are model-controlled. This server constrains Goose's working directory and generated recipe paths to `GOOSE_MCP_ROOT`, invokes Goose without a shell, limits captured output, times out child processes, and terminates their process group during timeout or shutdown. Dependency versions are pinned in `package.json` and `package-lock.json`.
+
+These are application-level guardrails, **not a sandbox**. Goose inherits the server's environment and operating-system permissions and may access resources outside the workspace through its own tools or subprocesses. Run the server under a dedicated, least-privileged OS account or container, expose only necessary credentials, and set `GOOSE_MCP_ROOT` explicitly for untrusted requests.
 
 ## Troubleshooting
 

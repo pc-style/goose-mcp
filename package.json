@@ -6,17 +6,17 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
+    "dev": "node --watch src/index.js",
+    "test": "node --test test/*.test.js"
   },
   "keywords": ["mcp", "goose", "subagents", "ai", "autonomous"],
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
-    "child_process": "^1.0.0",
-    "fs": "^0.0.1-security",
-    "path": "^0.12.7",
-    "uuid": "^10.0.0"
+    "@modelcontextprotocol/sdk": "1.30.0"
+  },
+  "engines": {
+    "node": ">=18 <25"
   },
   "bin": {
     "mcp-goose-subagents": "./src/index.js"
